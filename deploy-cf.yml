@@ -1,0 +1,11 @@
+- name: Website to Cloudflare Pages
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+
+    - name: Build the web-app
+      command: pnpm build
+
+    - name: Upload web to Cloudflare Pages
+      command: pnpm wrangler pages deploy dist --project-name=est3banst
